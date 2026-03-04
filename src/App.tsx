@@ -456,14 +456,14 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsSidebarOpen(false)}
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
           />
         )}
       </AnimatePresence>
 
       {/* Sidebar */}
       <aside className={cn(
-        "fixed inset-y-0 left-0 z-50 w-64 glass border-r border-white/10 transition-transform duration-300 lg:translate-x-0",
+        "fixed inset-y-0 left-0 z-50 w-64 glass border-r border-white/10 transition-transform duration-300",
         isSidebarOpen ? "translate-x-0" : "-translate-x-full"
       )}>
         <div className="flex flex-col h-full p-6">
@@ -495,10 +495,7 @@ export default function App() {
       </aside>
 
       {/* Main Content */}
-      <main className={cn(
-        "flex-1 transition-all duration-300",
-        isSidebarOpen ? "lg:ml-64" : "ml-0"
-      )}>
+      <main className="flex-1 transition-all duration-300">
         {/* Header */}
         <header className="sticky top-0 z-40 glass border-b border-white/10 px-6 py-4 flex items-center justify-between">
           <button 
@@ -506,7 +503,7 @@ export default function App() {
               e.stopPropagation();
               setIsSidebarOpen(!isSidebarOpen);
             }} 
-            className="p-2 hover:bg-white/5 rounded-lg lg:hidden relative z-50"
+            className="p-2 hover:bg-white/5 rounded-lg relative z-50"
           >
             <Menu size={24} />
           </button>
